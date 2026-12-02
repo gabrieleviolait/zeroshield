@@ -10,6 +10,7 @@ if ($p.schema -ne 1 -or $p.mode -ne 'audit') { throw 'Invalid policy' }
 $p.allowedSha256=@($p.allowedSha256 + $hash | Sort-Object -Unique)
 $tmp="$policy.new"
 $p | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $tmp -Encoding ASCII
-[IO.File]::Replace($tmp,$policy,$null)
+# Windows PowerShell 5.1 may marshal $null as an empty string.
+[IO.File]::Replace($tmp,$policy,"$policy.bak")
 Restart-Service ZeroShield
 Write-Output "Approved for audit: $hash"
