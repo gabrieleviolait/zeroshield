@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "program": "C:\\Windows\\System32\\curl.exe",
+      "direction": "Outbound",
+      "protocol": "TCP",
+      "remoteAddress": "192.168.56.1",
+      "port": 8000
+    }
+  ]
+}

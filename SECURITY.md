@@ -1,0 +1,2 @@
+# Security and testing
+ZeroShield is an experimental Windows security project, not a certified endpoint protection product. Do not deploy on production machines. Test in disposable VMs with local console and snapshots. No security guarantees. Report vulnerabilities privately via GitHub private vulnerability reporting if enabled; do not post secrets, logs with personal data or exploit details publicly. The project is not yet independently audited.
