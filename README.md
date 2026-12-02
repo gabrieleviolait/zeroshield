@@ -32,7 +32,6 @@ Foundation service (.NET 8) monitors processes every five seconds and logs simul
 8. Security Validation — independent review, recovery tests and release readiness.
 
 ## Foundation details
-# ZeroShield 0.1.0 — Foundation (prototype)
 Windows 11 x64, .NET 8 SDK. Test only in a disposable VM with snapshot. No firewall or execution blocking is implemented. No cloud. Source build requires NuGet access. Run from elevated Windows PowerShell after reviewing scripts:
 
 ```powershell
@@ -45,6 +44,13 @@ Windows 11 x64, .NET 8 SDK. Test only in a disposable VM with snapshot. No firew
 
 The service starts manually (not at boot), polls processes every five seconds, hashes the executable on disk and logs simulated decisions. Unknown or unreadable files default to would_deny. Short-lived processes may be missed; on-disk hashes do not attest running memory. Policy changes via Approve restart the service. Logs rotate at approximately 10 MB, keeping one previous file. Logs contain local paths and process names. No network inventory, GUI, signed policy, password vault or tamper resistance yet. Local administrators and SYSTEM can alter the service and policy. The service runs as LocalSystem for this prototype; reduce privileges before production. Installation failures may leave directories behind; inspect before retrying. No Windows runtime or compiler was available during authoring; build and runtime tests remain required. Do not deploy in production.
 
+
+## Build a standalone testing package
+On a Windows x64 build host with .NET 8 SDK:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Build.ps1
+```
+Transfer the ZIP in dist and its SHA-256 checksum, verify the hash, extract locally and run Install.ps1 -Prebuilt as administrator. No SDK needed on the target because the runtime is included. This is unsigned development output, not a trusted release; use only in the lab. Existing Foundation installations do not need reinstall for Network Guard.
 
 ## License
 Apache-2.0. No warranty. Contributions and reproducible test reports welcome; avoid posting sensitive telemetry.

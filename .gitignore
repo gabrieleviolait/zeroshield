@@ -5,3 +5,4 @@ publish/
 *.jsonl
 *.bak
 network-policy.local.json
+dist/
